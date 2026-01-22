@@ -1,0 +1,37 @@
+.home {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  -webkit-transform: translate(-50%, -50%);
+  -moz-transform: translate(-50%, -50%);
+  -o-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.home-title {
+  margin: 0;
+  font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+}
+
+.home-title span {
+  color: var(--color-accent);
+}
+
+.home-video-frame {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.home-video {
+  width: min(96vw, 1080px);
+  border-radius: 18px;
+  border: 1px solid rgba(20, 48, 42, 0.18);
+  box-shadow: 0 14px 32px rgba(12, 34, 30, 0.18);
+}

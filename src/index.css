@@ -1,0 +1,286 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+:root {
+  --font-body: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "DM Serif Display", "Times New Roman", serif;
+  --color-bg: #eef4f1;
+  --color-surface: #f8fbf8;
+  --color-elevated: #ffffff;
+  --color-text: #14302a;
+  --color-muted: #5b6f68;
+  --color-accent: #1aa587;
+  --color-accent-2: #f2c94c;
+  --color-border: #d4e1db;
+  --color-ink: #0c2f2c;
+  --shadow-sm: 0 6px 18px rgba(16, 41, 37, 0.08);
+  --shadow-md: 0 18px 40px rgba(12, 34, 30, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--color-text);
+  background:
+    radial-gradient(800px 420px at 10% -10%, rgba(26, 165, 135, 0.18), transparent 60%),
+    radial-gradient(600px 360px at 90% 0%, rgba(242, 201, 76, 0.2), transparent 60%),
+    linear-gradient(180deg, #f4f8f5 0%, #e9f0ec 100%);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+}
+
+#root::before {
+  content: "";
+  position: relative;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(2px 2px at 20% 30%, rgba(12, 47, 44, 0.08), transparent 60%),
+    radial-gradient(2px 2px at 80% 20%, rgba(12, 47, 44, 0.08), transparent 60%),
+    radial-gradient(2px 2px at 70% 70%, rgba(12, 47, 44, 0.08), transparent 60%),
+    linear-gradient(120deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.15));
+  opacity: 0.45;
+  z-index: -1;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 56px;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier,
+    monospace;
+}
+
+.ui.container {
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.ui.card,
+.ui.segment,
+.ui.table {
+  background: var(--color-surface) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.ui.card .header,
+.ui.header {
+  font-family: var(--font-display) !important;
+  letter-spacing: 0.02em;
+}
+
+.ui.card .description,
+.ui.card .meta,
+.ui.card .content,
+.ui.form .field > label,
+.ui.table,
+.ui.message {
+  color: var(--color-text) !important;
+}
+
+.ui.segment:not(.inverted) {
+  background: var(--color-surface) !important;
+}
+
+.ui.inverted.segment {
+  background: linear-gradient(120deg, #0b2c2a 0%, #12453f 100%) !important;
+  border: none !important;
+  box-shadow: 0 14px 34px rgba(9, 27, 24, 0.35) !important;
+}
+
+.ui.menu {
+  border: none !important;
+  box-shadow: none !important;
+  font-family: var(--font-body);
+}
+
+.ui.inverted.menu .item {
+  color: #f1f6f3 !important;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.ui.inverted.menu .active.item {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-radius: 999px !important;
+}
+
+.ui.form input,
+.ui.form textarea,
+.ui.input input,
+.ui.dropdown,
+.ui.selection.dropdown {
+  background: var(--color-elevated) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 12px !important;
+  color: var(--color-text) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.ui.button {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2)) !important;
+  color: #0f1f1b !important;
+  border: none !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+  transition: transform 150ms ease, filter 150ms ease;
+}
+
+.ui.button:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+.ui.button:active {
+  transform: translateY(0);
+}
+
+.ui.table thead th {
+  background: rgba(26, 165, 135, 0.12) !important;
+  color: var(--color-text) !important;
+}
+
+.ui.table {
+  border-collapse: separate !important;
+  border-spacing: 0 10px !important;
+}
+
+.ui.table thead th {
+  border-bottom: none !important;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+}
+
+.ui.table tbody tr {
+  background: var(--color-elevated) !important;
+  box-shadow: var(--shadow-sm) !important;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.ui.table tbody tr:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(12, 34, 30, 0.16) !important;
+}
+
+.ui.table tbody td {
+  border-top: none !important;
+  padding: 1rem 1.1rem !important;
+}
+
+.ui.table tbody tr td:first-child {
+  border-top-left-radius: 14px;
+  border-bottom-left-radius: 14px;
+}
+
+.ui.table tbody tr td:last-child {
+  border-top-right-radius: 14px;
+  border-bottom-right-radius: 14px;
+}
+
+.app-navbar-actions {
+  margin-top: 0.75rem;
+  margin-bottom: 5rem;
+  background: rgba(0, 128, 128, 0.16);
+  border: 1px solid rgba(0, 96, 96, 0.2);
+  border-radius: 16px;
+  padding: 0.35rem 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.app-navbar-actions-menu {
+  display: flex !important;
+  justify-content: center;
+  margin: 0 !important;
+  border: none !important;
+}
+
+.app-navbar-actions-menu .item {
+  font-weight: 600;
+}
+
+.app-form-page {
+  display: flex;
+  justify-content: center;
+  padding: 4rem 1rem 2.5rem;
+}
+
+.app-form-card {
+  width: min(92vw, 520px);
+  border-radius: 20px !important;
+  padding: 0.5rem 0.25rem;
+  margin-top: 1.5rem;
+}
+
+.app-footer {
+  margin-top: auto;
+  padding: 0.9rem 1.2rem;
+  text-align: center;
+  color: #eef7f4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  background: rgba(0, 96, 96, 0.88);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.app-footer--fixed {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  margin-top: 0;
+}
+
+.ui.card img {
+  border-radius: 14px !important;
+}
+
+.home,
+.admin,
+.supplier,
+.transporter,
+.receive-medicine,
+.create-medicine {
+  width: min(92vw, 640px);
+  padding: 0.5rem;
+}
+
+.ui.card,
+.ui.segment,
+.ui.table,
+.ui.form {
+  animation: float-in 420ms ease-out;
+}
+
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
